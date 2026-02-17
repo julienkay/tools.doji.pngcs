@@ -5,10 +5,10 @@
   "description": "PNG image encoding in C#",
   "author": {
     "name": "Doji Technologies",
-    "email": "support@doji-tech.com",
-    "url": "https://www.doji-tech.com/"
+    "url": "https://www.doji-tech.com/",
+    "email": "support@doji-tech.com"
   },
   "dependencies": {
-    "com.unity.sharp-zip-lib": "1.3.5-preview"
+    "com.unity.sharp-zip-lib": "1.4.1"
   }
 }
