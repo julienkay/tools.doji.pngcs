@@ -1,5 +1,5 @@
 {
-  "name": "com.doji.pngcs",
+  "name": "tools.doji.pngcs",
   "version": "0.0.0",
   "displayName": "PNGCS",
   "description": "PNG image encoding in C#",
