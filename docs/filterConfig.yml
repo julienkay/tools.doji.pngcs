@@ -1,0 +1,11 @@
+apiRules:
+- include: # The namespaces to generate
+    uidRegex: ^Doji\.Pngcs
+    type: Namespace
+- include:
+    uidRegex: ^Global
+    type: Namespace
+- exclude:
+    uidRegex: ^Doji\.Pngcs\.Editor
+- exclude:
+    uidRegex: ^Doji\.Pngcs\.Samples
