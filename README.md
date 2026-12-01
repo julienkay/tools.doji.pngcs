@@ -1,25 +1,44 @@
-<a href="https://www.doji-tech.com/">
-  <img src="https://www.doji-tech.com/assets/favicon.ico" alt="doji logo" title="Doji" align="right" height="70" />
-</a>
+# PNGCS
 
-# pngcs
+Reads and writes PNG files in C#, including text metadata, which Unity's `EncodeToPNG` can't write.
 
-[OpenUPM]
+[OpenUPM](https://openupm.com/packages/tools.doji.pngcs/) · [Documentation](https://docs.doji-tech.com/tools.doji.pngcs/) · [Changelog](tools.doji.pngcs/CHANGELOG.md) · [More packages](https://www.doji-tech.com/)
 
-PNG image encoding in C#.
+## Installation
 
-## About
+<details>
+<summary>Install from OpenUPM</summary>
 
-This is essentially a fork of [pngcs](https://github.com/leonbloy/pngcs).
+1. In **Edit > Project Settings > Package Manager**, add a scoped registry:
+   - Name: `OpenUPM`
+   - URL: `https://package.openupm.com`
+   - Scope: `tools.doji`
+2. In **Window > Package Manager**, open **My Registries** and install **PNGCS**.
 
-Changes:
-- turned it into a Unity package
-- using Unity's [SharpZipLib] package
+Or, with the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html): `openupm add tools.doji.pngcs`
+
+</details>
+
+## Usage
+
+```csharp
+using Doji.Pngcs;
+
+PngCS.AddMetadata("image.png", "parameters", "a cat, 20 steps, seed 42");
+string parameters = PngCS.GetMetadata("image.png", "parameters");
+```
+
+`AddMetadata` rewrites an RGB or RGBA file with the new text chunks. For full control, `PngReader` and `PngWriter` read and write images row by row, with all standard chunks.
+
+## Development
+
+Open `projects/Pngcs` in Unity to work on the package.
+
+## Acknowledgements
+
+- [pngcs](https://github.com/leonbloy/pngcs) by Hernán J. González, which this package is a fork of. See [Third Party Notices](tools.doji.pngcs/Third%20Party%20Notices.md).
+- Unity's [SharpZipLib](https://docs.unity3d.com/Packages/com.unity.sharp-zip-lib@latest) package, which compresses the image data.
 
 ---
 
-The main use I have for this is to read/write PNG metadata, which Unity's [EncodeToPNG] method doesn't support.
-
-[OpenUPM]: https://openupm.com/packages/tools.doji.pngcs
-[SharpZipLib]: https://docs.unity3d.com/Packages/com.unity.sharp-zip-lib@latest
-[EncodeToPNG]: https://docs.unity3d.com/ScriptReference/ImageConversion.EncodeToPNG.html
+<sub>Made by [Doji Technologies](https://www.doji-tech.com/)</sub>
